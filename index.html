@@ -121,6 +121,22 @@
       margin: 0 6px;
     }
 
+    /* ── Special case phase banner ───────────────────────────────── */
+    .special-case-phase {
+      background: #fff3cd;
+      border: 1.5px solid #e6a817;
+      border-left: 4px solid #e6a817;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7a5000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* ── Decision breadcrumb ─────────────────────────────────────── */
     .breadcrumb-box {
       background: #f4f6f9;
@@ -217,6 +233,7 @@
     .rc-exercise { background: #ede7f6; border: 2px solid #7c4dff; }
     .rc-grade2   { background: #fff3e0; border: 2px solid #fb8c00; }
     .rc-grade3   { background: #fde8e8; border: 2px solid #e53935; }
+    .rc-lap-elevated { background: #fde8e8; border: 2px solid #e53935; }
 
     .rc-normal   .result-title { color: #155724; }
     .rc-grade1   .result-title { color: #7a5e00; }
@@ -224,6 +241,7 @@
     .rc-exercise .result-title { color: #4a148c; }
     .rc-grade2   .result-title { color: #7d3f00; }
     .rc-grade3   .result-title { color: #7f1010; }
+    .rc-lap-elevated .result-title { color: #7f1010; }
 
     /* ── Info card (transition between phases) ───────────────────── */
     .info-card {
@@ -353,6 +371,75 @@
 <script>
 // ─── Algorithm data ────────────────────────────────────────────────────────────
 const NODES = {
+
+  /* ══════════════  SPECIAL CASE SCREEN  ══════════════ */
+
+  'special_case_screen': {
+    phase: 0,
+    type: 'question',
+    question: 'Does this patient have any of the following special conditions?',
+    hint: 'Moderate or severe MAC and atrial fibrillation require a separate LAP-only grading algorithm.\nStandard diastolic grading criteria are unreliable in these conditions.',
+    options: [
+      { label: 'No special conditions \u2014 proceed with standard algorithm', next: 'start' },
+      { label: 'Moderate or severe Mitral Annular Calcification (MAC)', next: 'mac_ea' },
+      { label: 'Atrial Fibrillation (AFib)', next: 'afib_criteria_count' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: MAC  ══════════════ */
+
+  'mac_ea': {
+    phase: 'mac',
+    specialCase: 'mac',
+    type: 'question',
+    question: 'What is the Mitral E/A ratio?',
+    hint: 'Mitral inflow E-wave / A-wave ratio',
+    options: [
+      { label: 'E/A < 0.8', next: 'result_mac_normal_lap' },
+      { label: 'E/A 0.8 \u2013 1.8', next: 'mac_ivrt' },
+      { label: 'E/A > 1.8', next: 'result_mac_elevated_lap' }
+    ]
+  },
+
+  'mac_ivrt': {
+    phase: 'mac',
+    specialCase: 'mac',
+    type: 'question',
+    question: 'What is the IVRT (isovolumetric relaxation time)?',
+    hint: 'IVRT threshold: 80 ms',
+    options: [
+      { label: 'IVRT \u2265 80 ms', next: 'result_mac_normal_lap' },
+      { label: 'IVRT < 80 ms', next: 'result_mac_elevated_lap' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: AFIB  ══════════════ */
+
+  'afib_criteria_count': {
+    phase: 'afib',
+    specialCase: 'afib',
+    type: 'question',
+    question: 'How many of the 4 LAP criteria are positive?',
+    hint: '\u2460  Mitral E velocity \u2265 100 cm/s\n\u2461  Septal E/e\u2019 ratio > 11\n\u2462  TR velocity > 2.8 m/s  or  PASP > 35 mmHg\n\u2463  Deceleration time (DT) \u2264 160 ms',
+    options: [
+      { label: 'None or 1 of the above', next: 'result_afib_normal_lap' },
+      { label: 'Exactly 2 of the above', next: 'afib_secondary' },
+      { label: '3 or more of the above', next: 'result_afib_elevated_lap' }
+    ]
+  },
+
+  'afib_secondary': {
+    phase: 'afib',
+    specialCase: 'afib',
+    type: 'question',
+    question: 'How many secondary markers are positive?',
+    hint: '\u2022  LARS (left atrial reservoir strain) < 18%\n\u2022  Pulmonary vein S/D ratio < 1\n\u2022  BMI > 30 kg/m\u00b2',
+    options: [
+      { label: 'None positive', next: 'result_afib_normal_lap' },
+      { label: '1 only  /  Not available or not reliable', next: 'result_afib_indeterminate' },
+      { label: '2 or 3 positive', next: 'result_afib_elevated_lap' }
+    ]
+  },
 
   /* ══════════════  PHASE 1 — Detect DD  ══════════════ */
 
@@ -495,7 +582,54 @@ const NODES = {
     ]
   },
 
-  /* ══════════════  RESULTS  ══════════════ */
+  /* ══════════════  RESULTS — SPECIAL CASES  ══════════════ */
+
+  'result_mac_normal_lap': {
+    type: 'result',
+    specialCase: 'mac',
+    outcome: 'normal',
+    icon: '\u2705',
+    title: 'Normal LA Pressure',
+    desc: 'Based on the MAC special case algorithm: E/A ratio and IVRT are consistent with normal left atrial pressure. Report as: \u201cEstimated left atrial pressure is normal.\u201d'
+  },
+
+  'result_mac_elevated_lap': {
+    type: 'result',
+    specialCase: 'mac',
+    outcome: 'lap-elevated',
+    icon: '\ud83d\udd34',
+    title: 'Elevated LA Pressure',
+    desc: 'Based on the MAC special case algorithm: E/A ratio and/or IVRT are consistent with elevated left atrial pressure. Report as: \u201cEstimated left atrial pressure is elevated.\u201d'
+  },
+
+  'result_afib_normal_lap': {
+    type: 'result',
+    specialCase: 'afib',
+    outcome: 'normal',
+    icon: '\u2705',
+    title: 'Normal LA Pressure',
+    desc: 'Based on the AFib special case algorithm: Insufficient criteria for elevated LAP. Report as: \u201cEstimated left atrial pressure is normal.\u201d'
+  },
+
+  'result_afib_indeterminate': {
+    type: 'result',
+    specialCase: 'afib',
+    outcome: 'indeterminate',
+    icon: '\u2139\ufe0f',
+    title: 'Indeterminate',
+    desc: 'Based on the AFib special case algorithm: 2 primary criteria are met but secondary markers are insufficient or unavailable. LAP cannot be reliably estimated. Report as indeterminate.'
+  },
+
+  'result_afib_elevated_lap': {
+    type: 'result',
+    specialCase: 'afib',
+    outcome: 'lap-elevated',
+    icon: '\ud83d\udd34',
+    title: 'Elevated LA Pressure',
+    desc: 'Based on the AFib special case algorithm: Sufficient criteria are met for elevated LAP. Report as: \u201cEstimated left atrial pressure is elevated.\u201d'
+  },
+
+  /* ══════════════  RESULTS — STANDARD  ══════════════ */
 
   'result_no_dd': {
     type: 'result',
@@ -525,7 +659,7 @@ const NODES = {
     type: 'result',
     outcome: 'grade1',
     icon: '\u26a0\ufe0f',
-    title: 'Grade 1 Diastolic Dysfunction — Normal Estimated LAP',
+    title: 'Grade 1 Diastolic Dysfunction \u2014 Normal Estimated LAP',
     desc: 'Indeterminate pattern. Reduced e\u2019 with E/A > 0.8, but no supplemental markers of elevated LAP identified. Estimated left atrial pressure is normal. Patient is asymptomatic at rest.'
   },
 
@@ -533,7 +667,7 @@ const NODES = {
     type: 'result',
     outcome: 'indeterminate',
     icon: '\u2139\ufe0f',
-    title: 'Indeterminate — Normal Estimated LAP',
+    title: 'Indeterminate \u2014 Normal Estimated LAP',
     desc: 'Abnormal diastolic parameters with no confirmatory supplemental markers of elevated LAP. Estimated left atrial pressure is normal. If the patient is symptomatic (exertional dyspnea), consider Diastolic Exercise Echocardiography to detect exercise-induced LAP elevation.'
   },
 
@@ -564,7 +698,7 @@ const NODES = {
 
 // ─── State ─────────────────────────────────────────────────────────────────────
 let state = {
-  currentId: 'start',
+  currentId: 'special_case_screen',
   history: []   // { nodeId, choiceLabel }
 };
 
@@ -584,7 +718,7 @@ function goBack() {
 }
 
 function startOver() {
-  state = { currentId: 'start', history: [] };
+  state = { currentId: 'special_case_screen', history: [] };
   render();
 }
 
@@ -596,25 +730,36 @@ function toggleRef() {
   chev.classList.toggle('open');
 }
 
+// ─── Special case detection ─────────────────────────────────────────────────
+function getSpecialCase() {
+  const node = NODES[state.currentId];
+  if (node && node.specialCase) return node.specialCase;
+  for (const h of state.history) {
+    const n = NODES[h.nodeId];
+    if (n && n.specialCase) return n.specialCase;
+  }
+  return null;
+}
+
 // ─── Phase helper ──────────────────────────────────────────────────────────────
 function getPhase(nodeId) {
   const n = NODES[nodeId];
   if (!n) return null;
-  if (n.phase) return n.phase;
+  if (n.phase !== undefined) return n.phase;
   if (n.type === 'result') return 'result';
   return null;
 }
 
 function currentPhase() {
   const phases = state.history.map(h => getPhase(h.nodeId)).filter(Boolean);
-  return getPhase(state.currentId) || (phases.length ? phases[phases.length - 1] : 1);
+  return getPhase(state.currentId) || (phases.length ? phases[phases.length - 1] : 0);
 }
 
 function maxPhase() {
   const phases = state.history.map(h => getPhase(h.nodeId)).filter(p => typeof p === 'number');
   const cur = getPhase(state.currentId);
   if (typeof cur === 'number') phases.push(cur);
-  return phases.length ? Math.max(...phases) : 1;
+  return phases.length ? Math.max(...phases) : 0;
 }
 
 // ─── Render helpers ─────────────────────────────────────────────────────────────
@@ -655,8 +800,20 @@ function renderExceptionsBanner() {
 }
 
 function renderPhase() {
+  const sc = getSpecialCase();
+
+  if (sc === 'mac') {
+    return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: Moderate/Severe MAC &mdash; Grade LAP Only</div>`;
+  }
+  if (sc === 'afib') {
+    return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: Atrial Fibrillation &mdash; Grade LAP Only</div>`;
+  }
+
+  // Standard phase stepper (only for phase 1/2 nodes)
   const max = maxPhase();
   const cur = getPhase(state.currentId);
+  if (typeof cur !== 'number' || cur < 1) return '';
+
   const phase1Done = max >= 2;
   const phase1Active = cur === 1;
   const phase2Active = cur === 2;
@@ -739,7 +896,8 @@ function outcomeClass(outcome) {
     indeterminate: 'rc-indeterminate',
     exercise: 'rc-exercise',
     grade2: 'rc-grade2',
-    grade3: 'rc-grade3'
+    grade3: 'rc-grade3',
+    'lap-elevated': 'rc-lap-elevated'
   };
   return map[outcome] || 'rc-normal';
 }
@@ -816,6 +974,27 @@ function renderReference() {
             </ul>
           </div>
 
+          <div class="ref-box">
+            <h4>Special Case: MAC &mdash; LAP Estimation</h4>
+            <ul>
+              <li>E/A &lt; 0.8 &rarr; Normal LAP</li>
+              <li>E/A 0.8&ndash;1.8 + IVRT &ge; 80 ms &rarr; Normal LAP</li>
+              <li>E/A 0.8&ndash;1.8 + IVRT &lt; 80 ms &rarr; Elevated LAP</li>
+              <li>E/A &gt; 1.8 &rarr; Elevated LAP</li>
+            </ul>
+          </div>
+
+          <div class="ref-box">
+            <h4>Special Case: AFib &mdash; LAP Estimation</h4>
+            <ul>
+              <li>E &ge; 100 cm/s &bull; Sep E/e&prime; &gt; 11</li>
+              <li>TR vel &gt; 2.8 m/s or PASP &gt; 35 &bull; DT &le; 160 ms</li>
+              <li>&le;1 positive &rarr; Normal LAP</li>
+              <li>2 positive &rarr; check LARS, S/D, BMI</li>
+              <li>&ge;3 positive &rarr; Elevated LAP</li>
+            </ul>
+          </div>
+
         </div>
         <p class="ref-note">
           Exceptions (algorithm may be unreliable): MAC &bull; Significant MR or MS &bull;
@@ -835,8 +1014,8 @@ function render() {
   html += `<div class="modal-body">`;
   html += renderDescription();
 
-  // Only show exceptions banner on the first screen
-  if (state.currentId === 'start') {
+  // Show exceptions banner only on the first screen
+  if (state.currentId === 'special_case_screen') {
     html += renderExceptionsBanner();
   }
 
