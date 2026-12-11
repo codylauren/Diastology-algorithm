@@ -17,7 +17,6 @@
       padding: 24px 16px 48px;
     }
 
-    /* ── Modal shell ─────────────────────────────────────────────── */
     .modal {
       background: #fff;
       border-radius: 10px;
@@ -30,7 +29,6 @@
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
 
-    /* ── Header ──────────────────────────────────────────────────── */
     .modal-header {
       background: #1e5799;
       color: #fff;
@@ -50,7 +48,6 @@
       font-weight: 500;
     }
 
-    /* ── Body ────────────────────────────────────────────────────── */
     .modal-body { padding: 20px 20px 8px; }
 
     .description {
@@ -61,7 +58,6 @@
     }
     .description em { color: #1e5799; font-style: normal; font-weight: 500; }
 
-    /* ── Exceptions banner ───────────────────────────────────────── */
     .exceptions-banner {
       background: #fffbea;
       border: 1px solid #e0c040;
@@ -78,7 +74,6 @@
     }
     .exceptions-banner .exc-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
 
-    /* ── Phase stepper ───────────────────────────────────────────── */
     .phase-stepper {
       display: flex;
       align-items: center;
@@ -97,14 +92,8 @@
       background: #f0f0f0;
       transition: all .2s;
     }
-    .phase-step.active {
-      background: #1e5799;
-      color: #fff;
-    }
-    .phase-step.done {
-      background: #d4edda;
-      color: #1a6630;
-    }
+    .phase-step.active { background: #1e5799; color: #fff; }
+    .phase-step.done  { background: #d4edda; color: #1a6630; }
     .phase-step-num {
       width: 20px; height: 20px;
       border-radius: 50%;
@@ -114,14 +103,9 @@
       flex-shrink: 0;
     }
     .phase-step.active .phase-step-num { background: rgba(255,255,255,.25); }
-    .phase-step.done .phase-step-num { background: #28a745; color: #fff; }
-    .phase-arrow {
-      color: #bbb;
-      font-size: 14px;
-      margin: 0 6px;
-    }
+    .phase-step.done  .phase-step-num  { background: #28a745; color: #fff; }
+    .phase-arrow { color: #bbb; font-size: 14px; margin: 0 6px; }
 
-    /* ── Special case phase banner ───────────────────────────────── */
     .special-case-phase {
       background: #fff3cd;
       border: 1.5px solid #e6a817;
@@ -137,7 +121,6 @@
       gap: 8px;
     }
 
-    /* ── Decision breadcrumb ─────────────────────────────────────── */
     .breadcrumb-box {
       background: #f4f6f9;
       border: 1px solid #e0e4eb;
@@ -147,29 +130,18 @@
       font-size: 12px;
     }
     .breadcrumb-label { color: #888; font-weight: 600; margin-bottom: 4px; }
-    .breadcrumb-path {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-    }
-    .bc-item {
-      color: #333;
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .breadcrumb-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .bc-item { color: #333; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bc-sep { color: #aaa; }
     .bc-current { color: #1e5799; font-weight: 600; }
 
-    /* ── Question card ───────────────────────────────────────────── */
     .question-card {
       background: #eaf1fb;
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 12px;
     }
-    .q-header {
-      display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px;
-    }
+    .q-header { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
     .q-icon {
       width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid #1e5799;
@@ -177,9 +149,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
     }
-    .q-text {
-      font-size: 15px; font-weight: 600; color: #1a1f36; line-height: 1.4;
-    }
+    .q-text { font-size: 15px; font-weight: 600; color: #1a1f36; line-height: 1.4; }
     .q-hint {
       display: flex; gap: 7px; align-items: flex-start;
       font-size: 12px; color: #1e5799; line-height: 1.6;
@@ -187,7 +157,6 @@
     }
     .q-hint-icon { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
 
-    /* ── Options ─────────────────────────────────────────────────── */
     .options { display: flex; flex-direction: column; gap: 8px; }
     .opt-btn {
       background: #fff;
@@ -205,15 +174,10 @@
       transition: border-color .15s, background .15s, transform .1s;
       width: 100%;
     }
-    .opt-btn:hover {
-      border-color: #1e5799;
-      background: #f0f5ff;
-      transform: translateX(3px);
-    }
+    .opt-btn:hover { border-color: #1e5799; background: #f0f5ff; transform: translateX(3px); }
     .opt-btn .opt-arrow { color: #b0b8c8; font-size: 16px; flex-shrink: 0; }
     .opt-btn:hover .opt-arrow { color: #1e5799; }
 
-    /* ── Result cards ────────────────────────────────────────────── */
     .result-card {
       border-radius: 9px;
       padding: 20px;
@@ -226,24 +190,22 @@
     .result-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .result-desc { font-size: 13px; line-height: 1.55; color: #444; }
 
-    /* outcome colour themes */
-    .rc-normal   { background: #d4edda; border: 2px solid #28a745; }
-    .rc-grade1   { background: #fffbe6; border: 2px solid #f5c518; }
+    .rc-normal        { background: #d4edda; border: 2px solid #28a745; }
+    .rc-grade1        { background: #fffbe6; border: 2px solid #f5c518; }
     .rc-indeterminate { background: #e6f4f8; border: 2px solid #17a2b8; }
-    .rc-exercise { background: #ede7f6; border: 2px solid #7c4dff; }
-    .rc-grade2   { background: #fff3e0; border: 2px solid #fb8c00; }
-    .rc-grade3   { background: #fde8e8; border: 2px solid #e53935; }
-    .rc-lap-elevated { background: #fde8e8; border: 2px solid #e53935; }
+    .rc-exercise      { background: #ede7f6; border: 2px solid #7c4dff; }
+    .rc-grade2        { background: #fff3e0; border: 2px solid #fb8c00; }
+    .rc-grade3        { background: #fde8e8; border: 2px solid #e53935; }
+    .rc-lap-elevated  { background: #fde8e8; border: 2px solid #e53935; }
 
-    .rc-normal   .result-title { color: #155724; }
-    .rc-grade1   .result-title { color: #7a5e00; }
+    .rc-normal        .result-title { color: #155724; }
+    .rc-grade1        .result-title { color: #7a5e00; }
     .rc-indeterminate .result-title { color: #0c5460; }
-    .rc-exercise .result-title { color: #4a148c; }
-    .rc-grade2   .result-title { color: #7d3f00; }
-    .rc-grade3   .result-title { color: #7f1010; }
-    .rc-lap-elevated .result-title { color: #7f1010; }
+    .rc-exercise      .result-title { color: #4a148c; }
+    .rc-grade2        .result-title { color: #7d3f00; }
+    .rc-grade3        .result-title { color: #7f1010; }
+    .rc-lap-elevated  .result-title { color: #7f1010; }
 
-    /* ── Info card (transition between phases) ───────────────────── */
     .info-card {
       background: #e6f0fa;
       border: 1.5px solid #1e5799;
@@ -272,7 +234,6 @@
     }
     .continue-btn:hover { background: #174278; }
 
-    /* ── Footer ──────────────────────────────────────────────────── */
     .modal-footer {
       display: flex;
       justify-content: space-between;
@@ -305,10 +266,7 @@
     }
     .start-over-btn:hover { color: #1e5799; }
 
-    /* ── Reference section ───────────────────────────────────────── */
-    .reference-section {
-      border-top: 1px solid #eaecef;
-    }
+    .reference-section { border-top: 1px solid #eaecef; }
     .reference-toggle {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 20px;
@@ -321,16 +279,9 @@
     .reference-toggle:hover { background: #f8f9fa; }
     .toggle-chevron { font-size: 16px; color: #888; transition: transform .2s; }
     .toggle-chevron.open { transform: rotate(180deg); }
-    .reference-body {
-      padding: 0 20px 18px;
-      display: none;
-    }
+    .reference-body { padding: 0 20px 18px; display: none; }
     .reference-body.open { display: block; }
-    .ref-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .ref-box {
       background: #f6f8fb;
       border-radius: 7px;
@@ -349,10 +300,7 @@
     }
     .ref-box ul { padding-left: 14px; }
     .ref-box li { margin-bottom: 2px; }
-    .ref-note {
-      font-size: 12px; color: #666; margin-top: 10px; line-height: 1.5;
-      font-style: italic;
-    }
+    .ref-note { font-size: 12px; color: #666; margin-top: 10px; line-height: 1.5; font-style: italic; }
 
     @media (max-width: 520px) {
       body { padding: 0; }
@@ -364,12 +312,9 @@
 </head>
 <body>
 
-<div class="modal" id="app">
-  <!-- Rendered by JavaScript -->
-</div>
+<div class="modal" id="app"></div>
 
 <script>
-// ─── Algorithm data ────────────────────────────────────────────────────────────
 const NODES = {
 
   /* ══════════════  SPECIAL CASE SCREEN  ══════════════ */
@@ -378,9 +323,9 @@ const NODES = {
     phase: 0,
     type: 'question',
     question: 'Does this patient have any of the following special conditions?',
-    hint: 'Moderate or severe MAC and atrial fibrillation require a separate LAP-only grading algorithm.\nStandard diastolic grading criteria are unreliable in these conditions.',
+    hint: 'Moderate/severe MAC and atrial fibrillation require a separate LAP-only grading algorithm. Standard criteria are unreliable in these conditions.',
     options: [
-      { label: 'No special conditions \u2014 proceed with standard algorithm', next: 'start' },
+      { label: 'No special conditions — proceed with standard algorithm', next: 'lv_systolic' },
       { label: 'Moderate or severe Mitral Annular Calcification (MAC)', next: 'mac_ea' },
       { label: 'Atrial Fibrillation (AFib)', next: 'afib_criteria_count' }
     ]
@@ -389,26 +334,22 @@ const NODES = {
   /* ══════════════  SPECIAL CASE: MAC  ══════════════ */
 
   'mac_ea': {
-    phase: 'mac',
-    specialCase: 'mac',
-    type: 'question',
+    phase: 'mac', specialCase: 'mac', type: 'question',
     question: 'What is the Mitral E/A ratio?',
-    hint: 'Mitral inflow E-wave / A-wave ratio',
+    hint: 'Mitral inflow E-wave / A-wave ratio\n2025 guidelines — Figure 4',
     options: [
       { label: 'E/A < 0.8', next: 'result_mac_normal_lap' },
-      { label: 'E/A 0.8 \u2013 1.8', next: 'mac_ivrt' },
+      { label: 'E/A 0.8–1.8', next: 'mac_ivrt' },
       { label: 'E/A > 1.8', next: 'result_mac_elevated_lap' }
     ]
   },
 
   'mac_ivrt': {
-    phase: 'mac',
-    specialCase: 'mac',
-    type: 'question',
+    phase: 'mac', specialCase: 'mac', type: 'question',
     question: 'What is the IVRT (isovolumetric relaxation time)?',
-    hint: 'IVRT threshold: 80 ms',
+    hint: 'IVRT ≥ 80 ms → Normal LA pressure\nIVRT < 80 ms → Elevated LA pressure',
     options: [
-      { label: 'IVRT \u2265 80 ms', next: 'result_mac_normal_lap' },
+      { label: 'IVRT ≥ 80 ms', next: 'result_mac_normal_lap' },
       { label: 'IVRT < 80 ms', next: 'result_mac_elevated_lap' }
     ]
   },
@@ -416,11 +357,9 @@ const NODES = {
   /* ══════════════  SPECIAL CASE: AFIB  ══════════════ */
 
   'afib_criteria_count': {
-    phase: 'afib',
-    specialCase: 'afib',
-    type: 'question',
+    phase: 'afib', specialCase: 'afib', type: 'question',
     question: 'How many of the 4 LAP criteria are positive?',
-    hint: '\u2460  Mitral E velocity \u2265 100 cm/s\n\u2461  Septal E/e\u2019 ratio > 11\n\u2462  TR velocity > 2.8 m/s  or  PASP > 35 mmHg\n\u2463  Deceleration time (DT) \u2264 160 ms',
+    hint: '①  Mitral E velocity ≥ 100 cm/s\n②  Septal E/e’ ratio > 11\n③  TR velocity > 2.8 m/s  or  PASP > 35 mmHg\n④  Deceleration time (DT) ≤ 160 ms',
     options: [
       { label: 'None or 1 of the above', next: 'result_afib_normal_lap' },
       { label: 'Exactly 2 of the above', next: 'afib_secondary' },
@@ -429,280 +368,261 @@ const NODES = {
   },
 
   'afib_secondary': {
-    phase: 'afib',
-    specialCase: 'afib',
-    type: 'question',
+    phase: 'afib', specialCase: 'afib', type: 'question',
     question: 'How many secondary markers are positive?',
-    hint: '\u2022  LARS (left atrial reservoir strain) < 18%\n\u2022  Pulmonary vein S/D ratio < 1\n\u2022  BMI > 30 kg/m\u00b2',
+    hint: '•  LARS (left atrial reservoir strain) < 18%\n•  Pulmonary vein S/D ratio < 1\n•  BMI > 30 kg/m²',
     options: [
       { label: 'None positive', next: 'result_afib_normal_lap' },
-      { label: '1 only  /  Not available or not reliable', next: 'result_afib_indeterminate' },
+      { label: '1 only  /  Not available or reliable', next: 'result_afib_indeterminate' },
       { label: '2 or 3 positive', next: 'result_afib_elevated_lap' }
     ]
   },
 
-  /* ══════════════  PHASE 1 — Detect DD  ══════════════ */
+  /* ══════════════  PHASE 1 — LV SYSTOLIC FUNCTION (2025)  ══════════════ */
 
-  'start': {
-    phase: 1,
-    type: 'question',
-    question: "Is e\u2019 velocity reduced?",
-    hint: "Septal e\u2019 \u22646 cm/s  \u2022  Lateral e\u2019 \u22647 cm/s  \u2022  Average e\u2019 \u22646.5 cm/s",
+  'lv_systolic': {
+    phase: 1, type: 'question',
+    question: 'What is the LV systolic function?',
+    hint: 'Assess LVEF, regional wall motion abnormalities (WMA), and LV global longitudinal strain (GLS) if available.\n\nImpaired LV GLS: > −18% (less negative than −18%), indicating subclinical systolic dysfunction even when LVEF is preserved.',
     options: [
-      { label: "Yes \u2014 e\u2019 is reduced", next: 'p1_e_reduced' },
-      { label: "No \u2014 e\u2019 is preserved / normal", next: 'p1_e_normal' },
-      { label: "e\u2019 not measurable / unavailable", next: 'p1_e_unavail' }
+      {
+        label: 'Preserved EF (≥ 50%), no WMA, LV GLS ≤ −18% or not measured',
+        next: 'age_group'
+      },
+      {
+        label: 'Reduced or mildly reduced EF (< 50%)  OR  wall motion abnormalities present  OR  LV GLS > −18% (impaired)',
+        next: 'reduced_ep'
+      }
     ]
   },
 
-  'p1_e_reduced': {
-    phase: 1,
-    type: 'question',
-    question: 'How many Step 1B markers are positive?',
-    hint: '\u2460  Average E/e\u2019 > 14\n\u2461  LARS (left atrial reservoir strain) \u2264 18%\n\u2462  E/A \u2264 0.8  or  E/A \u2265 2\n\u2463  LAVI > 34 ml/m\u00b2',
+  /* ══════════════  PHASE 1 — AGE GROUP (preserved EF pathway)  ══════════════ */
+
+  'age_group': {
+    phase: 1, type: 'question',
+    question: "What is the patient's age group?",
+    hint: '2025 guidelines introduce age-specific e’ velocity thresholds. Normal e’ decreases with age, so age-adjusted cutoffs prevent over-diagnosis of diastolic dysfunction in older patients.',
     options: [
-      { label: '0 markers positive', next: 'result_no_dd' },
-      { label: '1 or more markers positive', next: 'dd_confirmed' }
+      { label: 'Age 20–40 years', next: 'dd_criteria_young' },
+      { label: 'Age 41–60 years', next: 'dd_criteria_mid' },
+      { label: 'Age 61–80 years', next: 'dd_criteria_old' }
     ]
   },
 
-  'p1_e_normal': {
-    phase: 1,
-    type: 'question',
-    question: 'How many Step 1B markers are positive?',
-    hint: '\u2460  Average E/e\u2019 > 14\n\u2461  LARS (left atrial reservoir strain) \u2264 18%\n\u2462  E/A \u2264 0.8  or  E/A \u2265 2\n\u2463  LAVI > 34 ml/m\u00b2',
+  /* ══════════════  PHASE 1 — DD DETECTION CRITERIA (age-specific)  ══════════════ */
+
+  'dd_criteria_young': {
+    phase: 1, type: 'question',
+    question: 'How many of the 4 DD criteria are abnormal? — Age 20–40',
+    hint: '①  Septal e’ < 8 cm/s  or  Lateral e’ < 10 cm/s\n②  Average E/e’ > 14  (or Septal > 15, Lateral > 13)\n③  Peak TR velocity > 2.8 m/s\n④  LA maximum volume index (LAVI) > 34 mL/m²',
     options: [
-      { label: '0 or 1 marker positive', next: 'result_no_dd' },
-      { label: '2 or more markers positive', next: 'dd_confirmed' }
+      { label: '0 of 4 — all normal', next: 'result_no_dd' },
+      { label: '1 of 4 abnormal', next: 'result_indeterminate_dd' },
+      { label: '2 or more abnormal', next: 'dd_confirmed' }
     ]
   },
 
-  'p1_e_unavail': {
-    phase: 1,
-    type: 'question',
-    question: 'How many Step 1B markers are positive?',
-    hint: 'e\u2019 is unavailable. Apply the preserved e\u2019 rule (DD if \u22652 of the following positive):\n\n\u2460  Average E/e\u2019 > 14\n\u2461  LARS (left atrial reservoir strain) \u2264 18%\n\u2462  E/A \u2264 0.8  or  E/A \u2265 2\n\u2463  LAVI > 34 ml/m\u00b2',
+  'dd_criteria_mid': {
+    phase: 1, type: 'question',
+    question: 'How many of the 4 DD criteria are abnormal? — Age 41–60',
+    hint: '①  Septal e’ < 7 cm/s  or  Lateral e’ < 9 cm/s\n②  Average E/e’ > 14  (or Septal > 15, Lateral > 13)\n③  Peak TR velocity > 2.8 m/s\n④  LA maximum volume index (LAVI) > 34 mL/m²',
     options: [
-      { label: '0 or 1 marker positive', next: 'result_no_dd' },
-      { label: '2 or more markers positive', next: 'dd_confirmed' }
+      { label: '0 of 4 — all normal', next: 'result_no_dd' },
+      { label: '1 of 4 abnormal', next: 'result_indeterminate_dd' },
+      { label: '2 or more abnormal', next: 'dd_confirmed' }
     ]
   },
+
+  'dd_criteria_old': {
+    phase: 1, type: 'question',
+    question: 'How many of the 4 DD criteria are abnormal? — Age 61–80',
+    hint: '①  Septal e’ < 5 cm/s  or  Lateral e’ < 7 cm/s\n②  Average E/e’ > 14  (or Septal > 15, Lateral > 13)\n③  Peak TR velocity > 2.8 m/s\n④  LA maximum volume index (LAVI) > 34 mL/m²',
+    options: [
+      { label: '0 of 4 — all normal', next: 'result_no_dd' },
+      { label: '1 of 4 abnormal', next: 'result_indeterminate_dd' },
+      { label: '2 or more abnormal', next: 'dd_confirmed' }
+    ]
+  },
+
+  /* ══════════════  PHASE 1 — REDUCED EF PATHWAY  ══════════════ */
+
+  'reduced_ep': {
+    phase: 1, type: 'question',
+    question: 'What is the average E/e’ ratio?',
+    hint: 'In patients with reduced LVEF, WMA, or impaired LV GLS, E/e’ is the primary estimate of LV filling pressures.\n\nAvg E/e’ < 8 → Normal LAP\nAvg E/e’ 8–15 → Supplemental criteria needed\nAvg E/e’ > 15 → Elevated LAP',
+    options: [
+      { label: 'Average E/e’ < 8', next: 'result_grade1' },
+      { label: 'Average E/e’ 8–15', next: 'reduced_supp' },
+      { label: 'Average E/e’ > 15', next: 'p2_ea_reduced' }
+    ]
+  },
+
+  'reduced_supp': {
+    phase: 1, type: 'question',
+    question: 'How many supplemental LAP criteria are positive?',
+    hint: 'E/e’ is indeterminate (8–15). Use supplemental criteria:\n①  TR velocity > 2.8 m/s  or  PASP > 35 mmHg\n②  LA maximum volume index (LAVI) > 34 mL/m²\n\nIf neither is obtainable: result is indeterminate.',
+    options: [
+      { label: '0 of 2 — LAP likely normal', next: 'result_grade1' },
+      { label: '1 of 2 — Indeterminate', next: 'p2_symptomatic' },
+      { label: '2 of 2 — LAP elevated', next: 'p2_ea_reduced' }
+    ]
+  },
+
+  /* ══════════════  DD CONFIRMED (preserved EF) — info node  ══════════════ */
 
   'dd_confirmed': {
-    phase: 1,
-    type: 'info',
-    title: 'Diastolic Dysfunction Present',
-    message: 'Criteria for diastolic dysfunction are met.\n\nProceed to <strong>Step 2</strong> to determine the severity grade using the LV Diastolic Function Grading algorithm.',
-    next: 'p2_criteria_count'
+    phase: 1, type: 'info',
+    title: 'Diastolic Dysfunction Detected',
+    message: '≥ 2 of 4 criteria are abnormal, confirming the presence of <strong>diastolic dysfunction</strong>.\n\nProceed to <strong>Step 2</strong> to determine the diastolic dysfunction grade.',
+    buttonText: 'Continue to Step 2 — Grade DD ›',
+    next: 'p2_ea'
   },
 
-  /* ══════════════  PHASE 2 — Grade DD  ══════════════ */
+  /* ══════════════  PHASE 2 — GRADING: REDUCED EF  ══════════════ */
 
-  'p2_criteria_count': {
-    phase: 2,
-    type: 'question',
-    question: 'How many of the 3 grading criteria are abnormal?',
-    hint: '\u2460  Reduced e\u2019  (sep \u22646, lat \u22647, avg \u22646.5 cm/s)\n\u2461  Elevated E/e\u2019  (sep \u226515, lat \u226513, avg \u226514)\n\u2462  TR velocity \u2265 2.8 m/s  or  PASP \u2265 35 mmHg',
+  'p2_ea_reduced': {
+    phase: 2, type: 'question',
+    question: 'What is the mitral E/A ratio?',
+    hint: 'Elevated LV filling pressures confirmed.\nE/A ratio determines the final diastolic dysfunction grade.\n\nE/A < 2 → Grade II (elevated LAP, non-restrictive)\nE/A ≥ 2 → Grade III (restrictive filling)',
     options: [
-      { label: 'None — all 3 criteria are normal', next: 'result_normal_df' },
-      { label: 'Reduced e\u2019 only  (criterion \u2460)', next: 'p2_reduced_e_ea' },
-      { label: 'Elevated E/e\u2019 only  (criterion \u2461)', next: 'p2_supplemental' },
-      { label: 'Elevated TR velocity / PASP only  (criterion \u2462)', next: 'p2_supplemental' },
-      { label: 'Any 2 of 3 criteria are abnormal', next: 'p2_supplemental' },
-      { label: 'All 3 criteria are abnormal', next: 'p2_all3_ea' }
+      { label: 'E/A < 2', next: 'result_grade2' },
+      { label: 'E/A ≥ 2', next: 'result_grade3' }
     ]
   },
 
-  /* ─── Branch: reduced e' only ─── */
-  'p2_reduced_e_ea': {
-    phase: 2,
-    type: 'question',
-    question: 'What is the E/A ratio?',
-    hint: 'Mitral inflow E-wave / A-wave ratio',
+  /* ══════════════  PHASE 2 — GRADING: PRESERVED EF  ══════════════ */
+
+  'p2_ea': {
+    phase: 2, type: 'question',
+    question: 'What is the mitral E/A ratio?',
+    hint: 'E/A ratio is used together with LAP criteria to determine the diastolic dysfunction grade.\nE/A ≤ 0.8 with low E velocity → Grade I\nE/A ≥ 2 → Grade III (restrictive filling)',
     options: [
-      { label: 'E/A \u2264 0.8', next: 'result_grade1' },
-      { label: 'E/A > 0.8', next: 'p2_reduced_e_supplemental' }
+      { label: 'E/A ≤ 0.8', next: 'p2_low_ea_e_vel' },
+      { label: 'E/A 0.8 – < 2', next: 'p2_lap_criteria' },
+      { label: 'E/A ≥ 2', next: 'result_grade3' }
     ]
   },
 
-  'p2_reduced_e_supplemental': {
-    phase: 2,
-    type: 'question',
-    question: 'Are any supplemental LAP markers positive?',
-    hint: '\u2022  Pulmonary Vein S/D ratio \u2264 0.67\n\u2022  LARS \u2264 18%\n\u2022  LAVi > 34 mL/m\u00b2\n\u2022  Alternatively: IVRT \u2264 70 ms\n\nIf none are available or reliable, use Supplemental methods\u1d40.',
+  'p2_low_ea_e_vel': {
+    phase: 2, type: 'question',
+    question: 'What is the peak mitral E velocity?',
+    hint: 'When E/A ≤ 0.8, the E velocity distinguishes Grade I (normal LAP) from cases requiring LAP assessment.\n\nE ≤ 50 cm/s → Grade I (impaired relaxation, normal LAP)\nE > 50 cm/s → Assess LAP criteria',
     options: [
-      { label: 'None present  /  None available or reliable', next: 'p2_symptomatic' },
-      { label: '1 or more present', next: 'p2_lap_ea' }
+      { label: 'E velocity ≤ 50 cm/s', next: 'result_grade1' },
+      { label: 'E velocity > 50 cm/s', next: 'p2_lap_criteria' }
+    ]
+  },
+
+  'p2_lap_criteria': {
+    phase: 2, type: 'question',
+    question: 'How many of the 3 LAP estimation criteria are abnormal?',
+    hint: '①  Average E/e’ > 14  (or Septal ≥ 15, Lateral ≥ 13)\n②  Peak TR velocity > 2.8 m/s  or  PASP > 35 mmHg\n③  LA maximum volume index (LAVI) > 34 mL/m²\n\nNote: LARS ≤ 18% supports elevated LAP when above criteria are unavailable.',
+    options: [
+      { label: '0 of 3 — LAP normal', next: 'result_grade1_normal_lap' },
+      { label: '1 of 3 — Indeterminate', next: 'p2_symptomatic' },
+      { label: '2 or 3 of 3 — LAP elevated', next: 'result_grade2' }
     ]
   },
 
   'p2_symptomatic': {
-    phase: 2,
-    type: 'question',
-    question: 'Is the patient symptomatic (e.g., exertional dyspnea, orthopnea)?',
+    phase: 2, type: 'question',
+    question: 'Is the patient symptomatic (exertional dyspnea, orthopnea, reduced exercise tolerance)?',
     options: [
-      { label: 'Yes \u2014 symptomatic', next: 'result_exercise_echo' },
-      { label: 'No \u2014 asymptomatic', next: 'result_grade1_indeterminate' }
-    ]
-  },
-
-  /* ─── Branch: other indeterminate patterns ─── */
-  'p2_supplemental': {
-    phase: 2,
-    type: 'question',
-    question: 'Are any supplemental LAP markers positive?',
-    hint: '\u2022  Pulmonary Vein S/D ratio \u2264 0.67\n\u2022  LARS \u2264 18%\n\u2022  LAVi > 34 mL/m\u00b2\n\u2022  Alternatively: IVRT \u2264 70 ms\n\nIf none are available or reliable, use Supplemental methods\u1d40.',
-    options: [
-      { label: 'None present  /  None available or reliable', next: 'result_normal_lap' },
-      { label: '1 or more present', next: 'p2_lap_ea' }
-    ]
-  },
-
-  /* ─── Branch: all 3 abnormal ─── */
-  'p2_all3_ea': {
-    phase: 2,
-    type: 'question',
-    question: 'What is the E/A ratio?',
-    hint: 'All 3 criteria are abnormal \u2192 Increased LAP confirmed.\nFinal grade is determined by the E/A ratio.',
-    options: [
-      { label: 'E/A < 2', next: 'result_grade2' },
-      { label: 'E/A \u2265 2', next: 'result_grade3' }
-    ]
-  },
-
-  /* ─── E/A after confirmed increased LAP ─── */
-  'p2_lap_ea': {
-    phase: 2,
-    type: 'question',
-    question: 'What is the E/A ratio?',
-    hint: 'Increased LAP confirmed.\nFinal grade is determined by the E/A ratio.',
-    options: [
-      { label: 'E/A < 2', next: 'result_grade2' },
-      { label: 'E/A \u2265 2', next: 'result_grade3' }
+      { label: 'Yes — symptomatic', next: 'result_exercise_echo' },
+      { label: 'No — asymptomatic', next: 'result_indeterminate_lap' }
     ]
   },
 
   /* ══════════════  RESULTS — SPECIAL CASES  ══════════════ */
 
   'result_mac_normal_lap': {
-    type: 'result',
-    specialCase: 'mac',
-    outcome: 'normal',
-    icon: '\u2705',
+    type: 'result', specialCase: 'mac', outcome: 'normal', icon: '✅',
     title: 'Normal LA Pressure',
-    desc: 'Based on the MAC special case algorithm: E/A ratio and IVRT are consistent with normal left atrial pressure. Report as: \u201cEstimated left atrial pressure is normal.\u201d'
+    desc: 'MAC algorithm (2025 Fig. 4): E/A and IVRT are consistent with normal left atrial pressure. Report: “Estimated left atrial pressure is normal (MAC special case).”'
   },
 
   'result_mac_elevated_lap': {
-    type: 'result',
-    specialCase: 'mac',
-    outcome: 'lap-elevated',
-    icon: '\ud83d\udd34',
+    type: 'result', specialCase: 'mac', outcome: 'lap-elevated', icon: '🔴',
     title: 'Elevated LA Pressure',
-    desc: 'Based on the MAC special case algorithm: E/A ratio and/or IVRT are consistent with elevated left atrial pressure. Report as: \u201cEstimated left atrial pressure is elevated.\u201d'
+    desc: 'MAC algorithm (2025 Fig. 4): E/A ratio and/or IVRT consistent with elevated left atrial pressure. Report: “Estimated left atrial pressure is elevated (MAC special case).”'
   },
 
   'result_afib_normal_lap': {
-    type: 'result',
-    specialCase: 'afib',
-    outcome: 'normal',
-    icon: '\u2705',
+    type: 'result', specialCase: 'afib', outcome: 'normal', icon: '✅',
     title: 'Normal LA Pressure',
-    desc: 'Based on the AFib special case algorithm: Insufficient criteria for elevated LAP. Report as: \u201cEstimated left atrial pressure is normal.\u201d'
+    desc: 'AFib algorithm: ≤ 1 primary criterion met — insufficient for elevated LAP. Report: “Estimated left atrial pressure is normal (AFib).”'
   },
 
   'result_afib_indeterminate': {
-    type: 'result',
-    specialCase: 'afib',
-    outcome: 'indeterminate',
-    icon: '\u2139\ufe0f',
+    type: 'result', specialCase: 'afib', outcome: 'indeterminate', icon: 'ℹ️',
     title: 'Indeterminate',
-    desc: 'Based on the AFib special case algorithm: 2 primary criteria are met but secondary markers are insufficient or unavailable. LAP cannot be reliably estimated. Report as indeterminate.'
+    desc: 'AFib algorithm: 2 primary criteria met but secondary markers are insufficient or unavailable. LAP cannot be reliably estimated. Report: Indeterminate (AFib).'
   },
 
   'result_afib_elevated_lap': {
-    type: 'result',
-    specialCase: 'afib',
-    outcome: 'lap-elevated',
-    icon: '\ud83d\udd34',
+    type: 'result', specialCase: 'afib', outcome: 'lap-elevated', icon: '🔴',
     title: 'Elevated LA Pressure',
-    desc: 'Based on the AFib special case algorithm: Sufficient criteria are met for elevated LAP. Report as: \u201cEstimated left atrial pressure is elevated.\u201d'
+    desc: 'AFib algorithm: ≥ 3 primary criteria met (or 2 primary + ≥ 2 secondary). Report: “Estimated left atrial pressure is elevated (AFib).”'
   },
 
   /* ══════════════  RESULTS — STANDARD  ══════════════ */
 
   'result_no_dd': {
-    type: 'result',
-    outcome: 'normal',
-    icon: '\u2705',
-    title: 'No Diastolic Dysfunction',
-    desc: 'Criteria for diastolic dysfunction are not met based on available measurements. Diastolic function appears normal. Correlate with clinical presentation and symptoms.'
+    type: 'result', outcome: 'normal', icon: '✅',
+    title: 'Normal Diastolic Function',
+    desc: 'None of the 4 criteria are abnormal. LV diastolic function is within age-adjusted normal limits. No diastolic dysfunction identified. Correlate with clinical symptoms.'
   },
 
-  'result_normal_df': {
-    type: 'result',
-    outcome: 'normal',
-    icon: '\u2705',
-    title: 'Normal Diastolic Function',
-    desc: 'All 3 grading criteria are within normal limits. Left atrial pressure is estimated to be normal.'
+  'result_indeterminate_dd': {
+    type: 'result', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate',
+    desc: 'Only 1 of 4 criteria is abnormal — insufficient to diagnose diastolic dysfunction by 2025 criteria. Consider clinical context, symptoms, and risk factors. Repeat study if clinically indicated.'
   },
 
   'result_grade1': {
-    type: 'result',
-    outcome: 'grade1',
-    icon: '\u26a0\ufe0f',
-    title: 'Grade 1 Diastolic Dysfunction',
-    desc: 'Mild diastolic dysfunction. Impaired LV relaxation with normal estimated left atrial pressure. Reduced e\u2019 with E/A \u2264 0.8.'
+    type: 'result', outcome: 'grade1', icon: '⚠️',
+    title: 'Grade I Diastolic Dysfunction',
+    desc: 'Mild diastolic dysfunction. Impaired LV relaxation with estimated normal left atrial pressure. Report: “LV diastolic dysfunction, Grade I.”'
   },
 
-  'result_grade1_indeterminate': {
-    type: 'result',
-    outcome: 'grade1',
-    icon: '\u26a0\ufe0f',
-    title: 'Grade 1 Diastolic Dysfunction \u2014 Normal Estimated LAP',
-    desc: 'Indeterminate pattern. Reduced e\u2019 with E/A > 0.8, but no supplemental markers of elevated LAP identified. Estimated left atrial pressure is normal. Patient is asymptomatic at rest.'
+  'result_grade1_normal_lap': {
+    type: 'result', outcome: 'grade1', icon: '⚠️',
+    title: 'Grade I Diastolic Dysfunction — Normal Estimated LAP',
+    desc: 'DD is confirmed but all 3 LAP criteria are within normal limits. Consistent with impaired LV relaxation and normal filling pressures. Report: “LV diastolic dysfunction, Grade I.”'
   },
 
-  'result_normal_lap': {
-    type: 'result',
-    outcome: 'indeterminate',
-    icon: '\u2139\ufe0f',
-    title: 'Indeterminate \u2014 Normal Estimated LAP',
-    desc: 'Abnormal diastolic parameters with no confirmatory supplemental markers of elevated LAP. Estimated left atrial pressure is normal. If the patient is symptomatic (exertional dyspnea), consider Diastolic Exercise Echocardiography to detect exercise-induced LAP elevation.'
+  'result_indeterminate_lap': {
+    type: 'result', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate Grade — Normal Estimated LAP',
+    desc: 'DD is confirmed but only 1 of 3 LAP criteria is met. LAP grade is indeterminate. Patient is asymptomatic at rest. Report: “LV diastolic dysfunction, grade indeterminate.”'
   },
 
   'result_exercise_echo': {
-    type: 'result',
-    outcome: 'exercise',
-    icon: '\ud83c\udfcb\ufe0f',
-    title: 'Consider Diastolic Exercise Echocardiography',
-    desc: 'Symptomatic patient with indeterminate resting diastolic parameters and normal estimated LAP. Diastolic exercise echocardiography is recommended to evaluate for exercise-induced left atrial pressure elevation (HFpEF).'
+    type: 'result', outcome: 'exercise', icon: '🏋️',
+    title: 'Consider Diastolic Stress Echocardiography',
+    desc: 'Symptomatic patient with indeterminate LAP at rest. Diastolic stress echocardiography (E/e’ and TR velocity with exercise) is recommended to detect exercise-induced LAP elevation, consistent with HFpEF.'
   },
 
   'result_grade2': {
-    type: 'result',
-    outcome: 'grade2',
-    icon: '\u26a0\ufe0f',
-    title: 'Grade 2 Diastolic Dysfunction',
-    desc: 'Moderate diastolic dysfunction. Mildly to moderately elevated left atrial pressure. E/A < 2 with increased LAP markers present. Consistent with impaired relaxation and elevated filling pressures.'
+    type: 'result', outcome: 'grade2', icon: '⚠️',
+    title: 'Grade II Diastolic Dysfunction',
+    desc: 'Moderate diastolic dysfunction. Elevated left atrial pressure. E/A < 2 with ≥ 2 of 3 LAP criteria met (or E/e’ > 15 in reduced EF). Report: “LV diastolic dysfunction, Grade II.”'
   },
 
   'result_grade3': {
-    type: 'result',
-    outcome: 'grade3',
-    icon: '\ud83d\udd34',
-    title: 'Grade 3 Diastolic Dysfunction',
-    desc: 'Severe diastolic dysfunction. Markedly elevated left atrial pressure. Restrictive filling pattern (E/A \u2265 2). Significantly impaired LV diastolic function with high filling pressures. Consider further evaluation and management.'
+    type: 'result', outcome: 'grade3', icon: '🔴',
+    title: 'Grade III Diastolic Dysfunction',
+    desc: 'Severe diastolic dysfunction. Markedly elevated left atrial pressure. Restrictive filling pattern (E/A ≥ 2). Report: “LV diastolic dysfunction, Grade III.” Consider urgent clinical evaluation and management.'
   }
 };
 
-// ─── State ─────────────────────────────────────────────────────────────────────
+// ─── State ────────────────────────────────────────────────────────────────────
 let state = {
   currentId: 'special_case_screen',
-  history: []   // { nodeId, choiceLabel }
+  history: []
 };
 
-// ─── Navigation ────────────────────────────────────────────────────────────────
+// ─── Navigation ───────────────────────────────────────────────────────────────
 function goTo(nextId, choiceLabel) {
   state.history.push({ nodeId: state.currentId, choiceLabel });
   state.currentId = nextId;
@@ -730,7 +650,18 @@ function toggleRef() {
   chev.classList.toggle('open');
 }
 
-// ─── Special case detection ─────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+function truncate(str, max) {
+  return str.length > max ? str.slice(0, max - 1) + '…' : str;
+}
+
 function getSpecialCase() {
   const node = NODES[state.currentId];
   if (node && node.specialCase) return node.specialCase;
@@ -741,7 +672,6 @@ function getSpecialCase() {
   return null;
 }
 
-// ─── Phase helper ──────────────────────────────────────────────────────────────
 function getPhase(nodeId) {
   const n = NODES[nodeId];
   if (!n) return null;
@@ -762,19 +692,12 @@ function maxPhase() {
   return phases.length ? Math.max(...phases) : 0;
 }
 
-// ─── Render helpers ─────────────────────────────────────────────────────────────
-
-function esc(s) {
-  return String(s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;');
-}
+// ─── Render helpers ───────────────────────────────────────────────────────────
 
 function renderHeader() {
   return `
     <div class="modal-header">
-      <h1>Diastolic Function Grading Algorithm</h1>
+      <h1>Diastolic Function Grading Algorithm <span class="badge">2025 ASE/EACVI</span></h1>
     </div>`;
 }
 
@@ -782,8 +705,9 @@ function renderDescription() {
   return `
     <p class="description">
       Step-by-step algorithm for assessing <em>LV diastolic dysfunction</em> and determining
-      severity grade based on <em>ASE/EACVI 2016 guidelines</em>.
-      Uses e\u2019 velocity, mitral inflow, tissue Doppler, and supplemental markers.
+      severity grade based on <em>2025 ASE/EACVI guidelines</em>.
+      Incorporates LV systolic function (EF, WMA, LV GLS), age-specific e&prime; thresholds,
+      and updated LAP estimation criteria.
     </p>`;
 }
 
@@ -792,9 +716,10 @@ function renderExceptionsBanner() {
     <div class="exceptions-banner">
       <span class="exc-icon">&#9888;&#xfe0f;</span>
       <div>
-        <strong>Algorithm exceptions \u2014 results may be unreliable in:</strong>
-        Mitral annular calcification (MAC) \u00b7 Significant MR or MS \u00b7 Atrial fibrillation \u00b7
-        LVAD \u00b7 Non-cardiac pulmonary hypertension \u00b7 Heart transplant (HTX) \u00b7 Pericardial constriction
+        <strong>Dedicated branches available for:</strong> MAC (mod/severe) &bull; Atrial fibrillation<br>
+        <strong>Algorithm less reliable in:</strong> Significant MR or MS &bull; LVAD &bull;
+        Non-cardiac PH &bull; Heart transplant (HTX) &bull; Pericardial constriction &bull;
+        HCM &bull; Sinus tachycardia
       </div>
     </div>`;
 }
@@ -809,12 +734,11 @@ function renderPhase() {
     return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: Atrial Fibrillation &mdash; Grade LAP Only</div>`;
   }
 
-  // Standard phase stepper (only for phase 1/2 nodes)
   const max = maxPhase();
   const cur = getPhase(state.currentId);
   if (typeof cur !== 'number' || cur < 1) return '';
 
-  const phase1Done = max >= 2;
+  const phase1Done   = max >= 2;
   const phase1Active = cur === 1;
   const phase2Active = cur === 2;
 
@@ -825,7 +749,7 @@ function renderPhase() {
     <div class="phase-stepper">
       <div class="phase-step ${s1}">
         <div class="phase-step-num">${phase1Done ? '&#10003;' : '1'}</div>
-        Step 1: Detect DD
+        Step 1: Assess &amp; Detect
       </div>
       <span class="phase-arrow">&#8250;</span>
       <div class="phase-step ${s2}">
@@ -849,12 +773,8 @@ function renderBreadcrumb() {
     </div>`;
 }
 
-function truncate(str, max) {
-  return str.length > max ? str.slice(0, max - 1) + '\u2026' : str;
-}
-
 function renderQuestion(node) {
-  const opts = node.options.map((o, i) => `
+  const opts = node.options.map(o => `
     <button class="opt-btn" onclick="goTo('${o.next}', '${esc(o.label).replace(/'/g,"\\'")}')">
       <span>${esc(o.label)}</span>
       <span class="opt-arrow">&#8250;</span>
@@ -876,15 +796,15 @@ function renderQuestion(node) {
 }
 
 function renderInfo(node) {
-  // Render message (allow HTML tags like <strong>)
   const safeMsg = node.message.replace(/\n/g, '<br>');
+  const btnText = node.buttonText || 'Continue &#8250;';
   return `
     <div class="info-card">
       <strong>${esc(node.title)}</strong><br><br>
       ${safeMsg}
       <br>
       <button class="continue-btn" onclick="goTo('${node.next}', '${esc(node.title).replace(/'/g,"\\'")}')">
-        Continue to Step 2 &#8250;
+        ${btnText}
       </button>
     </div>`;
 }
@@ -930,47 +850,53 @@ function renderReference() {
   return `
     <div class="reference-section">
       <div class="reference-toggle" onclick="toggleRef()">
-        <span>&#128196; Quick Reference — Criteria &amp; Thresholds</span>
+        <span>&#128196; Quick Reference &mdash; 2025 Criteria &amp; Thresholds</span>
         <span class="toggle-chevron" id="ref-chev">&#8964;</span>
       </div>
       <div class="reference-body" id="ref-body">
         <div class="ref-grid">
 
           <div class="ref-box">
-            <h4>Step 1A &mdash; e&prime; Velocity (Impaired Relaxation)</h4>
+            <h4>Age-Specific e&prime; Thresholds (Abnormal if Below)</h4>
             <ul>
-              <li>Septal e&prime; &le; <strong>6</strong> cm/s</li>
-              <li>Lateral e&prime; &le; <strong>7</strong> cm/s</li>
-              <li>Average e&prime; &le; <strong>6.5</strong> cm/s</li>
+              <li>Age 20&ndash;40: Septal &lt; <strong>8</strong> cm/s &bull; Lateral &lt; <strong>10</strong> cm/s</li>
+              <li>Age 41&ndash;60: Septal &lt; <strong>7</strong> cm/s &bull; Lateral &lt; <strong>9</strong> cm/s</li>
+              <li>Age 61&ndash;80: Septal &lt; <strong>5</strong> cm/s &bull; Lateral &lt; <strong>7</strong> cm/s</li>
             </ul>
           </div>
 
           <div class="ref-box">
-            <h4>Step 1B &mdash; LA/LV Remodeling &amp; Elevated LAP</h4>
+            <h4>Step 1 &mdash; DD Detection (4 Criteria)</h4>
             <ul>
-              <li>Average E/e&prime; &gt; <strong>14</strong></li>
-              <li>LARS &le; <strong>18%</strong></li>
-              <li>E/A &le; 0.8 <em>or</em> E/A &ge; 2</li>
-              <li>LAVI &gt; <strong>34</strong> ml/m&sup2;</li>
+              <li>e&prime; below age-specific threshold (above)</li>
+              <li>Average E/e&prime; &gt; <strong>14</strong> (sep &ge;15, lat &ge;13)</li>
+              <li>TR velocity &gt; <strong>2.8</strong> m/s</li>
+              <li>LAVI &gt; <strong>34</strong> mL/m&sup2;</li>
             </ul>
+            <div style="margin-top:5px;font-size:11.5px;color:#555">
+              &ge;2 abnormal &rarr; DD &bull; 1 &rarr; Indeterminate &bull; 0 &rarr; Normal
+            </div>
           </div>
 
           <div class="ref-box">
-            <h4>Step 2 &mdash; Grading Criteria</h4>
+            <h4>Step 2 &mdash; LAP Estimation (3 Criteria)</h4>
             <ul>
-              <li>Reduced e&prime; (sep &le;6, lat &le;7, avg &le;6.5 cm/s)</li>
-              <li>Elevated E/e&prime; (sep &ge;15, lat &ge;13, avg &ge;14)</li>
-              <li>TR velocity &ge; 2.8 m/s <em>or</em> PASP &ge; 35 mmHg</li>
+              <li>Average E/e&prime; &gt; <strong>14</strong> (sep &ge;15, lat &ge;13)</li>
+              <li>TR velocity &gt; <strong>2.8</strong> m/s or PASP &gt; <strong>35</strong> mmHg</li>
+              <li>LAVI &gt; <strong>34</strong> mL/m&sup2;</li>
             </ul>
+            <div style="margin-top:5px;font-size:11.5px;color:#555">
+              &ge;2 &rarr; Elevated LAP &bull; 1 &rarr; Indeterminate &bull; 0 &rarr; Normal LAP
+            </div>
           </div>
 
           <div class="ref-box">
-            <h4>Supplemental LAP Markers</h4>
+            <h4>LV Systolic Function &amp; LV GLS (New 2025)</h4>
             <ul>
-              <li>Pulmonary Vein S/D &le; <strong>0.67</strong></li>
-              <li>LARS &le; <strong>18%</strong></li>
-              <li>LAVi &gt; <strong>34</strong> mL/m&sup2;</li>
-              <li>IVRT &le; <strong>70</strong> ms (alternative)</li>
+              <li>Reduced EF &lt; 50% &rarr; reduced EF pathway</li>
+              <li>Wall motion abnormalities &rarr; reduced pathway</li>
+              <li>LV GLS &gt; &minus;18% (impaired) &rarr; reduced pathway</li>
+              <li>Reduced EF pathway: use E/e&prime; first, then TR vel + LAVI</li>
             </ul>
           </div>
 
@@ -995,17 +921,39 @@ function renderReference() {
             </ul>
           </div>
 
+          <div class="ref-box">
+            <h4>Grading Summary</h4>
+            <ul>
+              <li><strong>Grade I:</strong> Impaired relaxation, normal LAP (E/A &le;0.8, E &le;50 cm/s)</li>
+              <li><strong>Grade II:</strong> Elevated LAP, E/A &lt; 2</li>
+              <li><strong>Grade III:</strong> Elevated LAP, restrictive (E/A &ge; 2)</li>
+              <li>LARS &le; 18% supports elevated LAP (supplemental)</li>
+            </ul>
+          </div>
+
+          <div class="ref-box">
+            <h4>Reduced EF &mdash; E/e&prime; Pathway</h4>
+            <ul>
+              <li>Avg E/e&prime; &lt; 8 &rarr; Normal LAP &rarr; Grade I</li>
+              <li>Avg E/e&prime; 8&ndash;15 &rarr; Check TR vel + LAVI</li>
+              <li>&nbsp;&nbsp;0/2 &rarr; Normal LAP (Grade I)</li>
+              <li>&nbsp;&nbsp;1/2 &rarr; Indeterminate</li>
+              <li>&nbsp;&nbsp;2/2 &rarr; Elevated LAP &rarr; grade by E/A</li>
+              <li>Avg E/e&prime; &gt; 15 &rarr; Elevated LAP &rarr; grade by E/A</li>
+            </ul>
+          </div>
+
         </div>
         <p class="ref-note">
-          Exceptions (algorithm may be unreliable): MAC &bull; Significant MR or MS &bull;
-          Atrial fibrillation &bull; LVAD &bull; Non-cardiac PH &bull; HTX &bull; Pericardial constriction.
-          <br>Reference: Nagueh SF et al. <em>JASE</em> 2016;29(4):277&ndash;314.
+          Exceptions (use caution): Significant MR or MS &bull; LVAD &bull; Non-cardiac PH &bull;
+          Heart transplant (HTX) &bull; Pericardial constriction &bull; HCM &bull; Sinus tachycardia.<br>
+          Reference: Nagueh SF et al. <em>J Am Soc Echocardiogr</em> 2025;38(7):543&ndash;597.
         </p>
       </div>
     </div>`;
 }
 
-// ─── Main render ───────────────────────────────────────────────────────────────
+// ─── Main render ──────────────────────────────────────────────────────────────
 function render() {
   const node = NODES[state.currentId];
   if (!node) return;
@@ -1014,7 +962,6 @@ function render() {
   html += `<div class="modal-body">`;
   html += renderDescription();
 
-  // Show exceptions banner only on the first screen
   if (state.currentId === 'special_case_screen') {
     html += renderExceptionsBanner();
   }
@@ -1033,14 +980,13 @@ function render() {
     html += renderResult(node);
   }
 
-  html += `</div>`;  // end modal-body
+  html += `</div>`;
   html += renderFooter();
   html += renderReference();
 
   document.getElementById('app').innerHTML = html;
 }
 
-// ─── Boot ──────────────────────────────────────────────────────────────────────
 render();
 </script>
 </body>
