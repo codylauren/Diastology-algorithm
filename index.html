@@ -315,6 +315,19 @@
 <div class="modal" id="app"></div>
 
 <script>
+const SC_LABELS = {
+  mac:         'Moderate/Severe MAC — Grade LAP Only',
+  afib:        'Atrial Fibrillation — Grade LAP Only',
+  ph:          'Pulmonary Hypertension — Determine PH Type',
+  htx:         'Heart Transplant — Grade LV Filling Pressures',
+  hcm:         'Hypertrophic Cardiomyopathy — Grade LAP',
+  stach:       'Sinus Tachycardia — Grade LV Filling Pressures',
+  mr:          'Significant Mitral Regurgitation — Grade LAP',
+  ms:          'Mitral Stenosis — Grade LAP',
+  lvad:        'LVAD — Grade LV Filling Pressures',
+  constrictive:'Pericardial Constriction — Grade LAP'
+};
+
 const NODES = {
 
   /* ══════════════  SPECIAL CASE SCREEN  ══════════════ */
@@ -322,12 +335,20 @@ const NODES = {
   'special_case_screen': {
     phase: 0,
     type: 'question',
-    question: 'Does this patient have any of the following special conditions?',
-    hint: 'Moderate/severe MAC and atrial fibrillation require a separate LAP-only grading algorithm. Standard criteria are unreliable in these conditions.',
+    question: 'Does this patient have any special conditions?',
+    hint: 'Each condition below has a dedicated 2025 algorithm. Select the most applicable, or choose the standard algorithm if none apply.',
     options: [
-      { label: 'No special conditions — proceed with standard algorithm', next: 'lv_systolic' },
+      { label: 'No special conditions — standard 2025 algorithm', next: 'lv_systolic' },
       { label: 'Moderate or severe Mitral Annular Calcification (MAC)', next: 'mac_ea' },
-      { label: 'Atrial Fibrillation (AFib)', next: 'afib_criteria_count' }
+      { label: 'Atrial Fibrillation (AFib)', next: 'afib_criteria_count' },
+      { label: 'Pulmonary Hypertension (PH)', next: 'ph_ea' },
+      { label: 'Heart Transplant Recipient', next: 'htx_ep' },
+      { label: 'Hypertrophic Cardiomyopathy (HCM)', next: 'hcm_criteria' },
+      { label: 'Sinus Tachycardia', next: 'stach_criteria' },
+      { label: 'Significant Mitral Regurgitation (MR)', next: 'mr_ar_a' },
+      { label: 'Mitral Stenosis (MS)', next: 'ms_criteria' },
+      { label: 'LVAD (Left Ventricular Assist Device)', next: 'lvad_criteria' },
+      { label: 'Pericardial Constriction', next: 'constrictive_criteria' }
     ]
   },
 
@@ -375,6 +396,160 @@ const NODES = {
       { label: 'None positive', next: 'result_afib_normal_lap' },
       { label: '1 only  /  Not available or reliable', next: 'result_afib_indeterminate' },
       { label: '2 or 3 positive', next: 'result_afib_elevated_lap' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: PULMONARY HYPERTENSION  ══════════════ */
+
+  'ph_ea': {
+    phase: 'ph', specialCase: 'ph', type: 'question',
+    question: 'What is the mitral E/A ratio?',
+    hint: 'E/A helps distinguish postcapillary PH (elevated LAP from LV disease) from precapillary PH (pulmonary vascular disease).\nE/A ≥ 2 → Postcapillary PH likely\nE/A ≤ 0.8 → Precapillary PH likely\nE/A 0.8–2 → Use supplemental criteria',
+    options: [
+      { label: 'E/A ≥ 2', next: 'result_ph_postcapillary' },
+      { label: 'E/A 0.8–2', next: 'ph_mid_criteria' },
+      { label: 'E/A ≤ 0.8', next: 'result_ph_precapillary' }
+    ]
+  },
+
+  'ph_mid_criteria': {
+    phase: 'ph', specialCase: 'ph', type: 'question',
+    question: 'How many of the 3 supplemental criteria are met?',
+    hint: '①  Lateral E/e’ > 13\n②  LA maximum volume index (LAVI) > 34 mL/m²\n③  LARS (LA reservoir strain) < 18%',
+    options: [
+      { label: '0 or 1 — Precapillary PH more likely', next: 'result_ph_precapillary' },
+      { label: '2 or 3 — Postcapillary PH more likely', next: 'result_ph_postcapillary' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: HEART TRANSPLANT  ══════════════ */
+
+  'htx_ep': {
+    phase: 'htx', specialCase: 'htx', type: 'question',
+    question: 'What is the average E/e’ ratio?',
+    hint: 'Heart transplant recipients: e’ may be low due to denervation and donor age effects. Use average E/e’ as the primary LAP estimate.\n\nAvg E/e’ < 7 → LAP < 15 mmHg\nAvg E/e’ 7–14 → Measure E/SRᴵᵝᴼ\n Avg E/e’ > 14 → LAP ≥ 15 mmHg',
+    options: [
+      { label: 'Average E/e’ < 7', next: 'result_htx_normal' },
+      { label: 'Average E/e’ 7–14', next: 'htx_srivr' },
+      { label: 'Average E/e’ > 14', next: 'result_htx_elevated' }
+    ]
+  },
+
+  'htx_srivr': {
+    phase: 'htx', specialCase: 'htx', type: 'question',
+    question: 'Can E/SRᴵᵝᴼ be measured from all 3 apical views?',
+    hint: 'SRᴵᵝᴼ = LV strain rate during the isovolumetric relaxation period, derived from all 3 apical views. The ratio of mitral E velocity to SRᴵᵝᴼ (in cm) is then calculated.',
+    options: [
+      { label: 'Yes — E/SRᴵᵝᴼ is measurable', next: 'htx_srivr_value' },
+      { label: 'No — cannot measure E/SRᴵᵝᴼ', next: 'htx_tr_vel' }
+    ]
+  },
+
+  'htx_srivr_value': {
+    phase: 'htx', specialCase: 'htx', type: 'question',
+    question: 'What is the E/SRᴵᵝᴼ ratio?',
+    hint: 'E/SRᴵᵝᴼ ≤ 200 cm → LAP < 15 mmHg (normal)\nE/SRᴵᵝᴼ > 200 cm → LAP ≥ 15 mmHg (elevated)',
+    options: [
+      { label: 'E/SRᴵᵝᴼ ≤ 200 cm', next: 'result_htx_normal' },
+      { label: 'E/SRᴵᵝᴼ > 200 cm', next: 'result_htx_elevated' }
+    ]
+  },
+
+  'htx_tr_vel': {
+    phase: 'htx', specialCase: 'htx', type: 'question',
+    question: 'What is the peak TR velocity by CW Doppler?',
+    hint: 'Fallback when E/SRᴵᵝᴼ cannot be measured.\nTR velocity > 2.8 m/s → LAP ≥ 15 mmHg\nTR velocity ≤ 2.8 m/s or absent → Indeterminate',
+    options: [
+      { label: 'TR velocity ≤ 2.8 m/s', next: 'result_htx_indeterminate' },
+      { label: 'TR velocity absent or incomplete', next: 'result_htx_indeterminate' },
+      { label: 'TR velocity > 2.8 m/s', next: 'result_htx_elevated' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: HCM  ══════════════ */
+
+  'hcm_criteria': {
+    phase: 'hcm', specialCase: 'hcm', type: 'question',
+    question: 'How many of the 4 LAP criteria are positive?',
+    hint: '①  Average E/e’ > 14\n②  Ar-A duration ≥ 30 ms (pulmonary venous A reversal minus mitral A duration)\n③  Peak TR velocity > 2.8 m/s\n④  LA maximum volume index (LAVI) > 34 mL/m²',
+    options: [
+      { label: '0 or 1 of 4 — LAP normal', next: 'result_hcm_normal' },
+      { label: '2 of 4 — Indeterminate', next: 'result_hcm_indeterminate' },
+      { label: '3 or 4 of 4 — LAP elevated', next: 'result_hcm_elevated' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: SINUS TACHYCARDIA  ══════════════ */
+
+  'stach_criteria': {
+    phase: 'stach', specialCase: 'stach', type: 'question',
+    question: 'How many of the 3 LAP criteria are positive?',
+    hint: 'In sinus tachycardia, E and A waves may be fused. If fused, use the compensatory interval after a premature beat to separate E and A for assessment.\n\n①  IVRT ≤ 70 ms (specificity 79%)\n②  Pulmonary venous systolic filling fraction ≤ 40% (specificity 88%)\n③  Average E/e’ > 14',
+    options: [
+      { label: '0 — LAP normal', next: 'result_stach_normal' },
+      { label: '1 — Indeterminate', next: 'result_stach_indeterminate' },
+      { label: '2 or 3 — LAP elevated', next: 'result_stach_elevated' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: SIGNIFICANT MR  ══════════════ */
+
+  'mr_ar_a': {
+    phase: 'mr', specialCase: 'mr', type: 'question',
+    question: 'What is the Ar-A duration?',
+    hint: 'Ar-A = pulmonary venous A-reversal duration minus mitral A-wave duration.\nAr-A > 30 ms → Elevated LV end-diastolic pressure (LVEDP)\n\nNote: E/e’ is unreliable in primary MR with preserved LVEF. Use Ar-A and IVRT/Tᴸ-ᵉ’ instead.',
+    options: [
+      { label: 'Ar-A > 30 ms', next: 'result_mr_elevated' },
+      { label: 'Ar-A ≤ 30 ms or not measurable', next: 'mr_ivrt_tee' }
+    ]
+  },
+
+  'mr_ivrt_tee': {
+    phase: 'mr', specialCase: 'mr', type: 'question',
+    question: 'What is the IVRT/Tᴸ-ᵉ’ ratio?',
+    hint: 'Tᴸ-ᵉ’ = time from onset of mitral E wave to peak annular e’ velocity.\nIVRT/Tᴸ-ᵉ’ < 5.6 → Elevated LAP\nIVRT/Tᴸ-ᵉ’ ≥ 5.6 → LAP likely normal',
+    options: [
+      { label: 'IVRT/Tᴸ-ᵉ’ < 5.6', next: 'result_mr_elevated' },
+      { label: 'IVRT/Tᴸ-ᵉ’ ≥ 5.6', next: 'result_mr_normal' },
+      { label: 'Not measurable', next: 'result_mr_indeterminate' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: MITRAL STENOSIS  ══════════════ */
+
+  'ms_criteria': {
+    phase: 'ms', specialCase: 'ms', type: 'question',
+    question: 'How many of the 3 LAP criteria are positive?',
+    hint: 'In MS, standard E/A and E/e’ are unreliable due to mitral orifice obstruction. Use these specific markers:\n\n①  IVRT < 60 ms\n②  Mitral A peak velocity > 1.5 m/s\n③  IVRT/Tᴸ-ᵉ’ ratio < 4.2',
+    options: [
+      { label: '0 or 1 — LAP likely normal', next: 'result_ms_normal' },
+      { label: '2 or 3 — LAP elevated', next: 'result_ms_elevated' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: LVAD  ══════════════ */
+
+  'lvad_criteria': {
+    phase: 'lvad', specialCase: 'lvad', type: 'question',
+    question: 'How many of the 5 LAP criteria are positive?',
+    hint: '①  E/A ratio > 2\n②  RAP > 10 mm Hg (by IVC/sniff method)\n③  PASP > 40 mm Hg\n④  Average E/e’ > 14  or  Septal E/e’ ≥ 15\n⑤  LA maximum volume index > 33 mL/m²',
+    options: [
+      { label: '0 or 1 of 5', next: 'result_lvad_normal' },
+      { label: '2 of 5 — Indeterminate', next: 'result_lvad_indeterminate' },
+      { label: '3 or more of 5 — LAP elevated', next: 'result_lvad_elevated' }
+    ]
+  },
+
+  /* ══════════════  SPECIAL CASE: PERICARDIAL CONSTRICTION  ══════════════ */
+
+  'constrictive_criteria': {
+    phase: 'constrictive', specialCase: 'constrictive', type: 'question',
+    question: 'How many of the 4 LAP criteria are positive?',
+    hint: 'These markers are specific but not sensitive for elevated LAP in pericardial constriction:\n\n①  Average E/e’ > 14\n②  Deceleration time (DT) < 140 ms\n③  E/A ratio > 2.5\n④  IVRT < 50 ms',
+    options: [
+      { label: '0 or 1 of 4 — LAP normal', next: 'result_constrictive_normal' },
+      { label: '2 of 4 — Indeterminate', next: 'result_constrictive_indeterminate' },
+      { label: '3 or 4 of 4 — LAP elevated', next: 'result_constrictive_elevated' }
     ]
   },
 
@@ -565,6 +740,154 @@ const NODES = {
     desc: 'AFib algorithm: ≥ 3 primary criteria met (or 2 primary + ≥ 2 secondary). Report: “Estimated left atrial pressure is elevated (AFib).”'
   },
 
+  /* ══════════════  RESULTS — PH  ══════════════ */
+
+  'result_ph_postcapillary': {
+    type: 'result', specialCase: 'ph', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Postcapillary Pulmonary Hypertension — Elevated LA Pressure',
+    desc: 'E/A and supplemental criteria are consistent with postcapillary pulmonary hypertension due to elevated LV filling pressures. Evaluate for HFpEF, HFrEF, or significant valvular disease as the underlying cause.'
+  },
+
+  'result_ph_precapillary': {
+    type: 'result', specialCase: 'ph', outcome: 'normal', icon: '✅',
+    title: 'Precapillary Pulmonary Hypertension — Normal LA Pressure',
+    desc: 'E/A and supplemental criteria favor precapillary pulmonary hypertension. LV filling pressures appear normal. Consider pulmonary vascular disease evaluation (PAH, CTEPH, hypoxic PH, etc.).'
+  },
+
+  /* ══════════════  RESULTS — HEART TRANSPLANT  ══════════════ */
+
+  'result_htx_normal': {
+    type: 'result', specialCase: 'htx', outcome: 'normal', icon: '✅',
+    title: 'Normal LV Filling Pressures (LAP < 15 mmHg)',
+    desc: 'Heart transplant algorithm (2025 Fig. 5): E/e’ and/or E/SRᴵᵝᴼ are consistent with normal left atrial pressure (< 15 mmHg). Report: “Estimated LAP is normal (heart transplant).”'
+  },
+
+  'result_htx_elevated': {
+    type: 'result', specialCase: 'htx', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LV Filling Pressures (LAP ≥ 15 mmHg)',
+    desc: 'Heart transplant algorithm (2025 Fig. 5): E/e’ and/or E/SRᴵᵝᴼ indicate elevated left atrial pressure (≥ 15 mmHg). Report: “Estimated LAP is elevated (heart transplant).”'
+  },
+
+  'result_htx_indeterminate': {
+    type: 'result', specialCase: 'htx', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (Heart Transplant)',
+    desc: 'E/e’ is 7–14 and E/SRᴵᵝᴼ could not be measured; TR velocity ≤ 2.8 m/s or absent. LAP cannot be reliably estimated. Report: Indeterminate (heart transplant).'
+  },
+
+  /* ══════════════  RESULTS — HCM  ══════════════ */
+
+  'result_hcm_normal': {
+    type: 'result', specialCase: 'hcm', outcome: 'normal', icon: '✅',
+    title: 'Normal LA Pressure (HCM)',
+    desc: '≤ 1 of 4 HCM LAP criteria met. Estimated left atrial pressure is normal. Report: “Estimated LAP is normal (HCM).”'
+  },
+
+  'result_hcm_indeterminate': {
+    type: 'result', specialCase: 'hcm', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (HCM)',
+    desc: '2 of 4 HCM LAP criteria met. LAP cannot be reliably classified as normal or elevated. Report: Indeterminate (HCM). Consider clinical context.'
+  },
+
+  'result_hcm_elevated': {
+    type: 'result', specialCase: 'hcm', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LA Pressure (HCM)',
+    desc: '≥ 3 of 4 HCM LAP criteria met. Estimated left atrial pressure is elevated. Report: “Estimated LAP is elevated (HCM).”'
+  },
+
+  /* ══════════════  RESULTS — SINUS TACHYCARDIA  ══════════════ */
+
+  'result_stach_normal': {
+    type: 'result', specialCase: 'stach', outcome: 'normal', icon: '✅',
+    title: 'Normal LV Filling Pressures (Sinus Tachycardia)',
+    desc: '0 of 3 sinus tachycardia LAP criteria met. LV filling pressures appear normal. Report: “Estimated LAP is normal (sinus tachycardia).”'
+  },
+
+  'result_stach_indeterminate': {
+    type: 'result', specialCase: 'stach', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (Sinus Tachycardia)',
+    desc: '1 of 3 criteria met. LAP cannot be reliably determined in the setting of sinus tachycardia. If E and A waves are fused, attempt to separate using the compensatory interval after a premature beat. Report: Indeterminate.'
+  },
+
+  'result_stach_elevated': {
+    type: 'result', specialCase: 'stach', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LV Filling Pressures (Sinus Tachycardia)',
+    desc: '≥ 2 of 3 sinus tachycardia LAP criteria met. Estimated LV filling pressures are elevated. Report: “Estimated LAP is elevated (sinus tachycardia).”'
+  },
+
+  /* ══════════════  RESULTS — SIGNIFICANT MR  ══════════════ */
+
+  'result_mr_normal': {
+    type: 'result', specialCase: 'mr', outcome: 'normal', icon: '✅',
+    title: 'Normal LA Pressure (Significant MR)',
+    desc: 'Ar-A ≤ 30 ms and IVRT/Tᴸ-ᵉ’ ≥ 5.6. Estimated left atrial pressure is normal. Report: “Estimated LAP is normal (significant MR).”'
+  },
+
+  'result_mr_indeterminate': {
+    type: 'result', specialCase: 'mr', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (Significant MR)',
+    desc: 'IVRT/Tᴸ-ᵉ’ could not be measured and Ar-A was ≤ 30 ms. LAP cannot be reliably estimated with available data. Report: Indeterminate (significant MR).'
+  },
+
+  'result_mr_elevated': {
+    type: 'result', specialCase: 'mr', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LA Pressure (Significant MR)',
+    desc: 'Ar-A > 30 ms and/or IVRT/Tᴸ-ᵉ’ < 5.6. Estimated left atrial pressure is elevated. Report: “Estimated LAP is elevated (significant MR).”'
+  },
+
+  /* ══════════════  RESULTS — MITRAL STENOSIS  ══════════════ */
+
+  'result_ms_normal': {
+    type: 'result', specialCase: 'ms', outcome: 'normal', icon: '✅',
+    title: 'Normal LA Pressure (Mitral Stenosis)',
+    desc: '≤ 1 of 3 MS LAP criteria met. Estimated left atrial pressure is likely normal. Report: “Estimated LAP is normal (mitral stenosis).”'
+  },
+
+  'result_ms_elevated': {
+    type: 'result', specialCase: 'ms', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LA Pressure (Mitral Stenosis)',
+    desc: '≥ 2 of 3 MS LAP criteria met. Estimated left atrial pressure is elevated. Report: “Estimated LAP is elevated (mitral stenosis).”'
+  },
+
+  /* ══════════════  RESULTS — LVAD  ══════════════ */
+
+  'result_lvad_normal': {
+    type: 'result', specialCase: 'lvad', outcome: 'normal', icon: '✅',
+    title: 'Normal LV Filling Pressures (LVAD)',
+    desc: '≤ 1 of 5 LVAD LAP criteria met. Estimated left atrial pressure is likely normal. Report: “Estimated LAP is normal (LVAD).”'
+  },
+
+  'result_lvad_indeterminate': {
+    type: 'result', specialCase: 'lvad', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (LVAD)',
+    desc: '2 of 5 LVAD LAP criteria met. LAP cannot be reliably classified. Report: Indeterminate (LVAD). Consider clinical context and invasive hemodynamics if available.'
+  },
+
+  'result_lvad_elevated': {
+    type: 'result', specialCase: 'lvad', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LV Filling Pressures (LVAD)',
+    desc: '≥ 3 of 5 LVAD LAP criteria met. Estimated left atrial pressure is elevated. Report: “Estimated LAP is elevated (LVAD).” Consider LVAD speed optimization.'
+  },
+
+  /* ══════════════  RESULTS — PERICARDIAL CONSTRICTION  ══════════════ */
+
+  'result_constrictive_normal': {
+    type: 'result', specialCase: 'constrictive', outcome: 'normal', icon: '✅',
+    title: 'Normal LA Pressure (Pericardial Constriction)',
+    desc: '≤ 1 of 4 constrictive LAP criteria met. These markers are specific but not sensitive. Estimated LAP is likely normal. Report: “Estimated LAP is normal (pericardial constriction).”'
+  },
+
+  'result_constrictive_indeterminate': {
+    type: 'result', specialCase: 'constrictive', outcome: 'indeterminate', icon: 'ℹ️',
+    title: 'Indeterminate (Pericardial Constriction)',
+    desc: '2 of 4 criteria met. LAP estimation is indeterminate in pericardial constriction with these findings. Report: Indeterminate (pericardial constriction).'
+  },
+
+  'result_constrictive_elevated': {
+    type: 'result', specialCase: 'constrictive', outcome: 'lap-elevated', icon: '🔴',
+    title: 'Elevated LA Pressure (Pericardial Constriction)',
+    desc: '≥ 3 of 4 constrictive LAP criteria met. Estimated left atrial pressure is elevated. Report: “Estimated LAP is elevated (pericardial constriction).”'
+  },
+
   /* ══════════════  RESULTS — STANDARD  ══════════════ */
 
   'result_no_dd': {
@@ -716,10 +1039,10 @@ function renderExceptionsBanner() {
     <div class="exceptions-banner">
       <span class="exc-icon">&#9888;&#xfe0f;</span>
       <div>
-        <strong>Dedicated branches available for:</strong> MAC (mod/severe) &bull; Atrial fibrillation<br>
-        <strong>Algorithm less reliable in:</strong> Significant MR or MS &bull; LVAD &bull;
-        Non-cardiac PH &bull; Heart transplant (HTX) &bull; Pericardial constriction &bull;
-        HCM &bull; Sinus tachycardia
+        <strong>Dedicated branches available for all conditions below.</strong>
+        Select the applicable condition, or choose the standard algorithm if none apply.<br>
+        MAC &bull; AFib &bull; PH &bull; Heart transplant &bull; HCM &bull;
+        Sinus tachycardia &bull; Significant MR &bull; Mitral stenosis &bull; LVAD &bull; Pericardial constriction
       </div>
     </div>`;
 }
@@ -727,11 +1050,8 @@ function renderExceptionsBanner() {
 function renderPhase() {
   const sc = getSpecialCase();
 
-  if (sc === 'mac') {
-    return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: Moderate/Severe MAC &mdash; Grade LAP Only</div>`;
-  }
-  if (sc === 'afib') {
-    return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: Atrial Fibrillation &mdash; Grade LAP Only</div>`;
+  if (sc && SC_LABELS[sc]) {
+    return `<div class="special-case-phase">&#9888;&#xfe0f; Special Case: ${SC_LABELS[sc]}</div>`;
   }
 
   const max = maxPhase();
