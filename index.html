@@ -383,14 +383,14 @@ const NODES = {
   'lv_systolic': {
     phase: 1, type: 'question',
     question: 'What is the LV systolic function?',
-    hint: 'Assess LVEF, regional wall motion abnormalities (WMA), and LV global longitudinal strain (GLS) if available.\n\nImpaired LV GLS: > −18% (less negative than −18%), indicating subclinical systolic dysfunction even when LVEF is preserved.',
+    hint: 'Assess LVEF, regional wall motion abnormalities (WMA), and LV global longitudinal strain (GLS) if available.\n\nLV GLS is a negative number. Normal is more negative than −18% (e.g. −20%). Impaired is less negative than −18% (e.g. −15% or −10%), indicating subclinical systolic dysfunction even when LVEF appears preserved.',
     options: [
       {
-        label: 'Preserved EF (≥ 50%), no WMA, LV GLS ≤ −18% or not measured',
+        label: 'Preserved EF (≥ 50%), no WMA, LV GLS normal (≤ −18%, e.g. −20%) or not measured',
         next: 'age_group'
       },
       {
-        label: 'Reduced or mildly reduced EF (< 50%)  OR  wall motion abnormalities present  OR  LV GLS > −18% (impaired)',
+        label: 'Reduced or mildly reduced EF (< 50%)  OR  wall motion abnormalities present  OR  LV GLS impaired (> −18%, e.g. −15%)',
         next: 'reduced_ep'
       }
     ]
